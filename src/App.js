@@ -1,71 +1,113 @@
 import { useState } from "react";
 
 export default function App() {
-  const [count, setCount] = useState(0);
-  {
-    document.body.style.backgroundColor = "#121212";
-  }
   return (
     <div>
-      <Counter count={count} setCount={setCount} />
+      <Form />
     </div>
   );
 }
 
-function Counter({ count, setCount }) {
+function Form() {
+  const [showCounter, setShowCounter] = useState(false);
+  const [initial, setInitial] = useState(0);
+  const [min, setMin] = useState(0);
+  const [max, setMax] = useState(10);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setShowCounter(true);
+  }
+
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-evenly",
-        alignItems: "center",
-      }}
-    >
-      <button
-        style={{
-          fontSize: "40px",
-          marginLeft: "30rem",
-          cursor: "pointer",
-          backgroundColor: "#000000",
-          border: "5px solid #227C70",
-        }}
-        onClick={() => setCount((c) => c - 1)}
-      >
-        ➖
-      </button>
+    <div>
       <div
-        style={{
-          color: "#52E9E0",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100px",
-          width: "110px",
-          borderRadius: "50%",
-          backgroundColor: "#2C2C2C",
-          marginLeft: "5rem",
-          marginRight: "5rem",
-          marginTop: "12rem",
-          marginBottom: "12rem",
-          padding: "5rem",
-          fontSize: "20px",
-          fontWeight: "bolder",
-        }}
+        className="container"
+        style={{ display: showCounter ? "none" : "block" }}
       >
-        Counter: {count}
+        <h2>Dynamic Counter</h2>
+
+        <form className="input-form" onSubmit={handleSubmit}>
+          <div className="input-fields">
+            <p>Initial Counter Value</p>
+            <input
+              type="number"
+              value={initial}
+              onChange={(e) => setInitial(Number(e.target.value))}
+            />
+          </div>
+
+          <div className="input-fields">
+            <label htmlFor="minimum-value">Minimum Value :</label>
+            <input
+              type="number"
+              value={min}
+              onChange={(e) => setMin(Number(e.target.value))}
+            />
+          </div>
+
+          <div className="input-fields">
+            <label htmlFor="maximum-value">Maximum Value :</label>
+            <input
+              type="number"
+              value={max}
+              onChange={(e) => setMax(Number(e.target.value))}
+            />
+          </div>
+
+          <button type="submit">Submit Details</button>
+        </form>
       </div>
-      <button
-        style={{
-          fontSize: "40px",
-          marginRight: "30rem",
-          cursor: "pointer",
-          backgroundColor: "#000000",
-          border: "5px solid #00FFF5",
-        }}
-        onClick={() => setCount((c) => c + 1)}
-      >
-        ➕
-      </button>
+
+      {/* COUNTER BLOCK — shown only when form is submitted */}
+      {showCounter && (
+        <Counter initial={initial} minValue={min} maxValue={max} />
+      )}
+    </div>
+  );
+}
+
+//
+
+function Counter({ initial, minValue, maxValue }) {
+  const [count, setCount] = useState(initial);
+
+  function decrease() {
+    if (count > minValue) {
+      setCount(count - 1);
+    } else if (count === minValue) {
+    }
+  }
+
+  function increase() {
+    if (count < maxValue) setCount(count + 1);
+  }
+
+  return (
+    <div>
+      <div className="main">
+        <button
+          className={count === minValue ? "disabled-btn" : "operator-btn"}
+          onClick={decrease}
+          disabled={count === minValue}
+        >
+          -
+        </button>
+
+        <div className="counter">{count}</div>
+
+        <button
+          className={count === maxValue ? "disabled-btn" : "operator-btn"}
+          onClick={increase}
+          disabled={count === maxValue}
+        >
+          +
+        </button>
+      </div>
+      <div className="msg">
+        <span>{count === minValue && " Minimum Limit Reached "}</span>
+        <span>{count === maxValue && " Maximum Limit Reached "}</span>
+      </div>
     </div>
   );
 }
